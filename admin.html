@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>إدارة متجر Nassim</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="إدارة Nassim">
+<meta name="theme-color" content="#a94f61">
+<style>
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;color:#4a2b33;background:#fdf6f7;line-height:1.7}
+main{max-width:640px;margin:auto;padding:16px}h1{font-size:21px}h2{font-size:17px;margin:0 0 8px}
+section{background:#fff;border:1px solid #f2d8de;border-radius:16px;padding:14px;margin-bottom:14px}
+label{display:block;font-weight:700;font-size:14px;margin-top:8px}
+input,select,textarea{box-sizing:border-box;width:100%;padding:10px;border:1px solid #f2d8de;border-radius:10px;font:inherit;color:inherit;background:#fff}
+button{font:inherit;font-weight:700;border:1px solid #a94f61;background:#fff;color:#a94f61;border-radius:10px;padding:8px 14px;cursor:pointer}
+button.main{background:#a94f61;color:#fff;width:100%;margin-top:12px}
+.row{display:flex;gap:8px;align-items:center;border-bottom:1px solid #f2d8de;padding:8px 0}.row img{width:48px;height:48px;object-fit:cover;border-radius:8px}.row span{flex:1;font-size:14px;min-width:0}
+.row button{padding:4px 10px;font-size:13px}
+.imgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.imgs figure{margin:0;width:90px;text-align:center}.imgs img{width:90px;height:90px;object-fit:cover;border-radius:10px}.imgs button{padding:0 8px;font-size:13px}
+.note{font-size:13px;color:#8c6a72}#work{display:none}
+</style></head><body><main>
+<h1>🔒 إدارة متجر Nassim</h1>
+<section><h2>1. اتصلي بمتجرك</h2>
+<form id="cf"><label for="own">اسم حسابك في GitHub</label><input id="own" dir="ltr" required><label for="rep">اسم المستودع (repository)</label><input id="rep" dir="ltr" required><label for="tok">مفتاح النشر (token)</label><input id="tok" type="password" dir="ltr" required><button class="main">فتح المتجر</button></form>
+<p class="note">المفتاح يبقى محفوظًا في هذا الهاتف فقط. لا ترسليه لأحد.</p><button type="button" id="out">نسيان المفتاح</button>
+<details><summary class="note">أو العمل بملف دون اتصال</summary><input type="file" id="open" accept=".html,text/html"></details></section>
+<div id="work">
+<section><h2>2. المنتجات</h2><div id="list"></div></section>
+<section><h2 id="ft">➕ إضافة منتج جديد</h2><form id="f">
+<label for="n">اسم المنتج</label><input id="n" required>
+<label for="s">الحجم أو النوع</label><input id="s" placeholder="30 مل">
+<label for="cat">القسم</label><select id="cat"><option value="clean">الغسول والتنظيف</option><option value="spots">البقع والتفتيح</option><option value="acne">الحبوب والمسام</option><option value="hydra">الترطيب وإصلاح الحاجز</option><option value="age">التجاعيد وشد البشرة</option><option value="sun">الحماية من الشمس</option><option value="sets">المجموعات</option><option value="scar">الندبات</option><option value="other">منتجات أخرى</option></select>
+<label for="price">السعر (دج) — اتركيه فارغًا ليظهر «السعر عند الطلب»</label><input id="price" type="number" min="0">
+<label for="tag">جملة تسويقية قصيرة</label><input id="tag">
+<label for="d">التعريف التسويقي</label><textarea id="d" rows="4" required></textarea>
+<label for="use">طريقة الاستعمال (كل خطوة في سطر)</label><textarea id="use" rows="4"></textarea>
+<label for="pics">صور المنتج (يمكن اختيار عدة صور، والأولى هي الرئيسية)</label><input id="pics" type="file" accept="image/*" multiple>
+<div class="imgs" id="imgs"></div>
+<button class="main" id="ok">حفظ المنتج</button>
+<button type="button" id="cancel" style="width:100%;margin-top:8px">تفريغ الخانات</button>
+</form></section>
+<section><h2>الأسئلة والأجوبة</h2><div id="qlist"></div><form id="qf"><label for="qq">السؤال (مشكلة الزبونة)</label><input id="qq" required><label for="qa">الجواب</label><textarea id="qa" rows="3" required></textarea><label for="qt">تنبيه أو نصيحة (اختياري)</label><input id="qt"><label>المنتجات المقترحة</label><div id="qp" style="max-height:180px;overflow:auto"></div><button class="main">حفظ السؤال</button></form></section>
+<section><h2>أسعار التوصيل</h2><label for="shw">رقم الولاية (1 إلى 69)</label><input id="shw" type="number" min="1" max="69"><label for="shh">سعر المنزل (دج)</label><input id="shh" type="number" min="0"><label for="sho">سعر المكتب (0 = غير متوفر)</label><input id="sho" type="number" min="0"><button type="button" class="main" id="shs">حفظ السعر</button></section>
+<section><h2>3. انشري التغييرات</h2><button class="main" id="pub">🚀 نشر في المتجر</button><p class="note" id="st">تظهر التغييرات للزبائن بعد دقيقة أو دقيقتين من النشر.</p><button type="button" id="save">⬇️ تنزيل نسخة احتياطية</button></section>
+</div></main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let src="",D=null,edit=-1,imgs=[],dirty=false;
+const OPEN='<script id="data" type="application/json">',CLOSE='<\/script>';
+function load(t){const x=t.indexOf(OPEN);if(x<0)throw new Error("هذا ليس ملف المتجر");const y=x+OPEN.length;D=JSON.parse(t.slice(y,t.indexOf(CLOSE,y)));src=t;dirty=false;$("#work").style.display="block";reset();qreset();list()}
+$("#open").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{sha=null;load(await f.text())}catch(err){alert(err.message)}};
+let sha=null;
+const KEY="nassim-admin";
+async function api(accept,opt={}){const url=`https://api.github.com/repos/${encodeURIComponent($("#own").value.trim())}/${encodeURIComponent($("#rep").value.trim())}/contents/index.html`;
+ const r=await fetch(url,{cache:"no-store",...opt,headers:{Authorization:"Bearer "+$("#tok").value.trim(),Accept:accept}});
+ if(!r.ok)throw new Error(r.status==401?"المفتاح غير صحيح أو انتهت صلاحيته":r.status==403?"المفتاح لا يملك صلاحية الكتابة (Contents: Read and write)":r.status==404?"لم أجد المتجر: تأكدي من اسم الحساب والمستودع وصلاحية المفتاح":r.status==409?"تغير المتجر من جهاز آخر. افتحي المتجر من جديد ثم أعيدي التعديل":"خطأ "+r.status);
+ return r}
+const meta=async()=>(await(await api("application/vnd.github.object+json")).json()).sha;
+$("#cf").onsubmit=async e=>{e.preventDefault();if(dirty&&!confirm("ستضيع التعديلات غير المنشورة. متابعة؟"))return;
+ try{const s=await meta();load(await(await api("application/vnd.github.raw+json")).text());sha=s;
+  try{localStorage.setItem(KEY,JSON.stringify([$("#own").value,$("#rep").value,$("#tok").value]))}catch(x){}}
+ catch(err){alert(err.message)}};
+$("#out").onclick=()=>{try{localStorage.removeItem(KEY)}catch(x){}$("#tok").value="";alert("تم حذف المفتاح من هذا الهاتف")};
+const build=()=>{const x=src.indexOf(OPEN)+OPEN.length,y=src.indexOf(CLOSE,x);return src.slice(0,x)+JSON.stringify(D).replace(/</g,"\\u003c")+src.slice(y)};
+const b64=t=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result.split(",")[1]);f.readAsDataURL(new Blob([t]))});
+$("#pub").onclick=async()=>{if(!sha){alert("افتحي المتجر بالمفتاح أولًا (الخطوة 1)");return}
+ const out=build();$("#pub").disabled=true;$("#st").textContent="جارٍ النشر…";
+ try{const r=await(await api("application/vnd.github+json",{method:"PUT",body:JSON.stringify({message:"تحديث المتجر",content:await b64(out),sha})})).json();
+  sha=r.content.sha;src=out;dirty=false;$("#st").textContent="✅ تم النشر. يظهر في المتجر بعد دقيقة أو دقيقتين."}
+ catch(err){$("#st").textContent="❌ "+err.message}
+ $("#pub").disabled=false};
+try{const [o,r,t]=JSON.parse(localStorage.getItem(KEY));$("#own").value=o;$("#rep").value=r;$("#tok").value=t}catch(x){
+ if(location.hostname.endsWith(".github.io")){$("#own").value=location.hostname.split(".")[0];$("#rep").value=location.pathname.split("/").length>2?location.pathname.split("/")[1]:location.hostname}}
+if($("#tok").value)$("#cf").requestSubmit();
+$("#shw").oninput=()=>{const s=D.ship[$("#shw").value-1];$("#shh").value=s?s[0]:"";$("#sho").value=s?s[1]:""};
+$("#shs").onclick=()=>{const s=D.ship[$("#shw").value-1];if(!s||!(+$("#shh").value>0)){alert("اختاري رقم الولاية وأدخلي سعر المنزل");return}s[0]=+$("#shh").value;s[1]=+$("#sho").value||0;dirty=true;alert("تم الحفظ. لا تنسي الضغط على «نشر».")};
+let qedit=-1;
+function qreset(){qedit=-1;$("#qf").reset();qprods([])}
+function qprods(sel){$("#qp").innerHTML=D.products.map(p=>`<label style="font-weight:400"><input type="checkbox" style="width:auto" value="${esc(p.id)}" ${sel.includes(p.id)?"checked":""}> ${esc(p.n)}</label>`).join("")}
+function qlist(){D.qa=D.qa||[];$("#qlist").innerHTML=D.qa.map((x,i)=>`<div class="row"><span>${esc(x.q)}</span><button data-e="${i}">تعديل</button><button data-x="${i}">حذف</button></div>`).join("")}
+$("#qlist").onclick=e=>{const {e:ed,x}=e.target.dataset;
+ if(ed!==undefined){qedit=+ed;const q=D.qa[qedit];$("#qq").value=q.q;$("#qa").value=q.a;$("#qt").value=q.tip;qprods(q.ids);$("#qf").scrollIntoView()}
+ if(x!==undefined&&confirm("حذف هذا السؤال؟")){D.qa.splice(x,1);dirty=true;qreset();qlist()}};
+$("#qf").onsubmit=e=>{e.preventDefault();const q={q:$("#qq").value.trim(),a:$("#qa").value.trim(),tip:$("#qt").value.trim(),ids:[...document.querySelectorAll("#qp input:checked")].map(i=>i.value)};
+ if(qedit<0)D.qa.push(q);else D.qa[qedit]=q;dirty=true;qreset();qlist();alert("تم الحفظ. لا تنسي الضغط على «نشر».")};
+function list(){qlist();if(qedit<0){qprods([...document.querySelectorAll("#qp input:checked")].map(i=>i.value))}$("#list").innerHTML=D.products.map((p,i)=>`<div class="row">${p.img.length?`<img src="${esc(p.img[0])}" alt="">`:"📷"}<span>${esc(p.n)}<br><small class="note">${p.img.length?"":"بلا صورة · "} · ${p.price?esc(p.price)+" دج":"عند الطلب"}</small></span><button data-e="${i}">تعديل</button><button data-x="${i}">حذف</button></div>`).join("")}
+$("#list").onclick=e=>{const {e:ed,x}=e.target.dataset;
+ if(ed!==undefined){reset();edit=+ed;const p=D.products[edit];for(const k of ["n","s","cat","price","tag","d"])$("#"+k).value=p[k]??"";$("#use").value=p.use.join("\n");imgs=[...p.img];shots();$("#ft").textContent="✏️ تعديل المنتج";$("#ft").scrollIntoView()}
+ if(x!==undefined&&confirm("حذف "+D.products[x].n+"؟")){D.products.splice(x,1);dirty=true;reset();list()}};
+function shots(){$("#imgs").innerHTML=imgs.map((s,i)=>`<figure><img src="${esc(s)}" alt="">${i?`<button type="button" data-m="${i}">رئيسية</button>`:"<small>الرئيسية</small>"} <button type="button" data-r="${i}" aria-label="حذف الصورة">×</button></figure>`).join("")}
+$("#imgs").onclick=e=>{const {m,r}=e.target.dataset;if(m)imgs.unshift(...imgs.splice(m,1));if(r)imgs.splice(r,1);shots()};
+function shrink(file){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);
+ im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.82))};
+ im.onerror=no;im.src=u})}
+$("#pics").onchange=async e=>{$("#ok").disabled=true;for(const f of e.target.files){try{imgs.push(await shrink(f))}catch(err){alert("تعذرت قراءة الصورة: "+f.name+" (استعملي JPG أو PNG)")}}e.target.value="";shots();$("#ok").disabled=false};
+function reset(){edit=-1;imgs=[];$("#f").reset();shots();$("#ft").textContent="➕ إضافة منتج جديد"}
+$("#cancel").onclick=reset;
+$("#f").onsubmit=e=>{e.preventDefault();
+ const v=k=>$("#"+k).value.trim(),p={id:edit<0?"p"+Date.now():D.products[edit].id,n:v("n"),s:v("s"),cat:v("cat"),price:+v("price")||0,img:imgs,tag:v("tag"),d:v("d"),use:v("use").split("\n").map(x=>x.trim()).filter(Boolean)};
+ if(edit<0)D.products.push(p);else D.products[edit]=p;dirty=true;reset();list();alert("تم الحفظ. لا تنسي الضغط على «نشر» في الخطوة 3.")};
+$("#save").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([build()],{type:"text/html"}));a.download="index.html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};
+onbeforeunload=e=>{if(dirty)e.preventDefault()};
+</script></body></html>
