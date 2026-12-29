@@ -22,7 +22,7 @@ button.main{background:#a94f61;color:#fff;width:100%;margin-top:12px}
 </style></head><body><main>
 <h1>🔒 إدارة متجر Nassim</h1>
 <section><h2>1. اتصلي بمتجرك</h2>
-<form id="cf"><label for="own">اسم حسابك في GitHub</label><input id="own" dir="ltr" required><label for="rep">اسم المستودع (repository)</label><input id="rep" dir="ltr" required><label for="tok">مفتاح النشر (token)</label><input id="tok" type="password" dir="ltr" required><button class="main">فتح المتجر</button></form>
+<form id="cf"><label for="own">اسم حسابك في GitHub</label><input id="own" dir="ltr" required><label for="rep">اسم المستودع (repository)</label><input id="rep" dir="ltr" required><label for="tok">مفتاح النشر (token)</label><input id="tok" type="password" dir="ltr" required><button class="main" id="go">فتح المتجر</button><p id="cst" role="status"></p></form>
 <p class="note">المفتاح يبقى محفوظًا في هذا الهاتف فقط. لا ترسليه لأحد.</p><button type="button" id="out">نسيان المفتاح</button>
 <details><summary class="note">أو العمل بملف دون اتصال</summary><input type="file" id="open" accept=".html,text/html"></details></section>
 <div id="work">
@@ -59,9 +59,11 @@ async function api(accept,opt={}){const url=`https://api.github.com/repos/${enco
  return r}
 const meta=async()=>(await(await api("application/vnd.github.object+json")).json()).sha;
 $("#cf").onsubmit=async e=>{e.preventDefault();if(dirty&&!confirm("ستضيع التعديلات غير المنشورة. متابعة؟"))return;
- try{const s=await meta();load(await(await api("application/vnd.github.raw+json")).text());sha=s;
+ const msg=$("#cst");$("#go").disabled=true;msg.textContent="⏳ جارٍ فتح المتجر… استنى شوية وما تعاودش تكليكي";
+ try{const s=await meta();load(await(await api("application/vnd.github.raw+json")).text());sha=s;msg.textContent="✅ تفتح المتجر، اهبط لتحت";
   try{localStorage.setItem(KEY,JSON.stringify([$("#own").value,$("#rep").value,$("#tok").value]))}catch(x){}}
- catch(err){alert(err.message)}};
+ catch(err){msg.textContent="❌ "+(err instanceof TypeError?"مشكل في الأنترنت. تأكد من الكونيكسيون وعاود":err.message)}
+ $("#go").disabled=false};
 $("#out").onclick=()=>{try{localStorage.removeItem(KEY)}catch(x){}$("#tok").value="";alert("تم حذف المفتاح من هذا الهاتف")};
 const build=()=>{const x=src.indexOf(OPEN)+OPEN.length,y=src.indexOf(CLOSE,x);return src.slice(0,x)+JSON.stringify(D).replace(/</g,"\\u003c")+src.slice(y)};
 const b64=t=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result.split(",")[1]);f.readAsDataURL(new Blob([t]))});
