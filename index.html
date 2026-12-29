@@ -127,7 +127,7 @@ const match=p=>{const q=norm($("#find").value.trim());return !q||norm([p.n,p.s,p
 function render(sel){cur=sel;
  const has=CATS.filter(c=>D.products.some(p=>p.cat==c[0]));
  $("#nav").innerHTML=[["","الكل"],...has].map(c=>`<button aria-pressed="${c[0]==sel}" data-c="${c[0]}">${c[1]}</button>`).join("");
- $("#app").innerHTML=has.filter(c=>(!sel||c[0]==sel)&&D.products.some(p=>p.cat==c[0]&&match(p))).map(c=>`<section><h2>${c[1]}</h2><div class="grid">${D.products.filter(p=>p.cat==c[0]&&match(p)).map(p=>`<div class="item rv"><button class="card" data-id="${esc(p.id)}"><span class="ph">${pic(p)}</span><b><bdi>${esc(p.n)}</bdi></b><q>${esc(p.tag)}</q><span class="price">${price(p)}</span></button><button class="addb" data-add="${esc(p.id)}">+ للسلة</button><button class="addb buy" data-buy="${esc(p.id)}">اشريه ديراكت</button></div>`).join("")}</div></section>`).join("")||`<section><p>ما لقيناش هذا المنتج. <a href="${esc(wa("سلام، راني نقلب على: "+$("#find").value))}">سقسينا عليه في واتساب</a></p></section>`;
+ $("#app").innerHTML=has.filter(c=>(!sel||c[0]==sel)&&D.products.some(p=>p.cat==c[0]&&match(p))).map(c=>`<section><h2>${c[1]}</h2><div class="grid">${D.products.filter(p=>p.cat==c[0]&&match(p)).map(p=>`<div class="item rv"><button class="card" data-id="${esc(p.id)}"><span class="ph">${pic(p)}</span><b><bdi>${esc(p.n)}</bdi></b><q>${esc(p.tag)}</q><span class="price">${price(p)}</span></button><button class="addb" data-add="${esc(p.id)}">+ للسلة</button><button class="addb buy" data-buy="${esc(p.id)}">اشتري الآن</button></div>`).join("")}</div></section>`).join("")||`<section><p>ما لقيناش هذا المنتج. <a href="${esc(wa("سلام، راني نقلب على: "+$("#find").value))}">سقسينا عليه في واتساب</a></p></section>`;
  reveal();
 }
 render("");
@@ -154,7 +154,7 @@ function openP(p){
 <div><h2><bdi>${esc(p.n)}</bdi></h2><div class="note">${esc(p.s)}</div><div class="price">${price(p)}</div>
 <p class="hand" style="font-size:20px;margin:12px 0 4px">${esc(p.tag)}</p><p style="margin:0">${esc(p.d)}</p>
 ${p.use.length?`<h3>طريقة الاستعمال</h3><ol class="steps">${p.use.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}
-<h3>كيفاه حابة تشريه؟</h3><form id="of"><input name="q" type="number" min="1" max="99" value="1" aria-label="الكمية" required><button class="btn alt">🛒 للسلة (نلم مجموعة)</button><button class="btn" type="button" id="bn">⚡ اشريه ديراكت</button></form><p class="note" id="added" role="status"></p></div></div>`;
+<h3>كيفاه حابة تشريه؟</h3><form id="of"><input name="q" type="number" min="1" max="99" value="1" aria-label="الكمية" required><button class="btn alt">🛒 للسلة (نلم مجموعة)</button><button class="btn" type="button" id="bn">⚡ اشتري الآن</button></form><p class="note" id="added" role="status"></p></div></div>`;
  openD($("#pd"));$("#pd").scrollTop=0;
  const tr=$("#tr"),th=[...document.querySelectorAll(".thumbs button")];let at=0;
  const go=i=>tr.scrollTo({left:(i+p.img.length)%p.img.length*tr.clientWidth,behavior:"smooth"});
@@ -174,7 +174,7 @@ function buy(id,q=1){direct={[id]:Math.min(99,Math.max(1,Math.floor(q)||1))};dra
 function totals(){let t=0,u=0;const c=items();for(const id in c){const p=byId(id);if(p.price)t+=p.price*c[id];else u++}return[t,u]}
 const totalText=()=>{const [t,u]=totals();return (t?t+" دج":"")+(u?(t?" + ":"")+"منتجات يتأكد سعرها معاكم":"")};
 function drawCart(){
- const c=items(),ids=Object.keys(c);$("#ct-d h2").textContent=direct?"شراء ديراكت ⚡":"سلتك";
+ const c=items(),ids=Object.keys(c);$("#ct-d h2").textContent=direct?"اشتري الآن ⚡":"سلتك";
  $("#cl").innerHTML=ids.map(id=>{const p=byId(id);return `<div class="line"><span><bdi>${esc(p.n)}</bdi><small>${price(p)}</small></span><button type="button" data-m="${esc(id)}" aria-label="نقص">−</button><b>${c[id]}</b><button type="button" data-p="${esc(id)}" aria-label="زيادة">+</button><button type="button" data-x="${esc(id)}" aria-label="حذف">🗑</button></div>`}).join("")||"<p>السلة مازالت فارغة 🌸</p>";
  $("#tot").textContent=ids.length?"المجموع (بلا التوصيل): "+totalText():"";
  $("#cf").hidden=!ids.length;$("#fbp").hidden=true;badge();due();
